@@ -1,6 +1,3 @@
-node_modules/*
-_site
-public/*
 tofu/.terraform*
 tofu/terraform.tfstate*
 tofu/.ic_state/*

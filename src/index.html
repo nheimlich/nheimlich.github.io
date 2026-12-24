@@ -1,33 +1,23 @@
----
-permalink: "/"
----
-
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>nhlabs.org</title>
-    <link rel="stylesheet" href="{{ '/css/styles.css' | url }}" />
+    <meta name="color-scheme" content="dark" />
+    <title>nhlabs</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141414'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23e6e6e6' font-family='system-ui,sans-serif' font-size='18' font-weight='600'%3En%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="./css/styles.css" />
   </head>
   <body>
-    <header>
+    <main>
       <h1>nhlabs</h1>
-      <div class="container">
-        <div class="obj">
-          <a href="{{ '/' | url }}"><button>home</button></a>
-        </div>
-        <div class="obj">
-          <a href="{{ '/projects/' | url }}"><button>projects</button></a>
-        </div>
-        <div class="obj">
-          <a href="{{ '/tools/' | url }}"><button>tools</button></a>
-        </div>
-      </div>
-    </header>
-    <div id="content"></div>
-    <footer>
-      <p>&copy; 2024 nhlabs</p>
-    </footer>
+      <p>Kubernetes Platform Engineer focusing on Observability and Security.</p>
+      <ul class="links">
+        <li><a href="https://github.com/nheimlich/homelab">homelab</a><span>talos, cilium, ceph, argocd</span></li>
+        <li><a href="https://github.com/nheimlich">github</a><span>@nheimlich</span></li>
+        <li><a href="mailto:nolan@nhlabs.org">email</a><span>nolan@nhlabs.org</span></li>
+        <li><a href="https://github.com/nheimlich/nheimlich.github.io">source</a><span>this site &amp; oidc issuer</span></li>
+      </ul>
+    </main>
   </body>
 </html>
