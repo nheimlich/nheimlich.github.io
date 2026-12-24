@@ -21,6 +21,7 @@ provider "cloudflare" {}
 
 locals {
   cf_account_id = "dfe0ebe64d7d3b700579c1c22ea3c4b6"
+  cf_zone_id    = "b275906925f5101a9af8483237748358"
   cf_project    = "nhlabs-org"
 }
 
@@ -96,6 +97,7 @@ resource "cloudflare_pages_project" "site" {
       repo_name                      = "nheimlich.github.io"
       production_branch              = "main"
       production_deployments_enabled = true
+      pr_comments_enabled            = false
     }
   }
 }
@@ -110,4 +112,44 @@ resource "cloudflare_pages_domain" "www" {
   account_id   = local.cf_account_id
   project_name = cloudflare_pages_project.site.name
   name         = "www.nhlabs.org"
+}
+
+resource "cloudflare_email_routing_address" "nolan" {
+  account_id = local.cf_account_id
+  email      = "nolan.heimlich@gmail.com"
+}
+
+resource "cloudflare_email_routing_rule" "nolan" {
+  zone_id = local.cf_zone_id
+  name    = "nolan@nhlabs.org"
+  enabled = true
+
+  matchers = [{
+    type  = "literal"
+    field = "to"
+    value = "nolan@nhlabs.org"
+  }]
+
+  actions = [{
+    type  = "forward"
+    value = [cloudflare_email_routing_address.nolan.email]
+  }]
+}
+
+resource "cloudflare_dns_record" "dev" {
+  zone_id = local.cf_zone_id
+  name    = "dev.nhlabs.org"
+  type    = "A"
+  content = "192.168.64.2"
+  ttl     = 1
+  proxied = false
+}
+
+resource "cloudflare_dns_record" "dev_wildcard" {
+  zone_id = local.cf_zone_id
+  name    = "*.dev.nhlabs.org"
+  type    = "A"
+  content = "192.168.64.2"
+  ttl     = 1
+  proxied = false
 }

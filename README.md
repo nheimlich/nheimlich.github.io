@@ -1,22 +1,33 @@
-# nhlabs.org
+## nhlabs.org
 
-Static single-page site deployed directly via Cloudflare Pages (no build step, no JS, no dependencies). Also hosts the public OIDC discovery and JWKS documents under `/oidc` for Kubernetes Workload Identity Federation (GCP).
+Static single-page site deployed via Cloudflare Pages (no build step, no JS, no dependencies). Also hosts the public OIDC discovery and JWKS documents under `/oidc` for Kubernetes Workload Identity Federation (GCP).
 
-## Cloudflare Pages Settings
+**Directory Structure:**
+```sh
+├── src/
+│   ├── index.html                    # Single dark-mode page
+│   ├── css/styles.css                # Minimal stylesheet
+│   ├── _headers                      # Cloudflare Pages headers (/oidc JSON + security)
+│   └── oidc/                         # Public OIDC discovery + JWKS (synced from homelab)
+└── tofu/
+    ├── main.tf                       # GitHub repo/ruleset, CF Pages, Email Routing, dev DNS
+    └── run.sh                        # Ephemeral 15m scoped CF token wrapper for OpenTofu
+```
 
-- **Framework preset:** None
-- **Build command:** *(empty)*
-- **Build output directory:** `src`
-
-## Local Preview
-
+**Local Preview:**
 ```sh
 python3 -m http.server 8080 --directory src
 ```
 
-## Structure
+**Infrastructure (OpenTofu):**
+Auth uses `gh` for GitHub and a temporary 15-minute scoped token created/deleted via `cf` CLI:
+```sh
+./tofu/run.sh           # plan
+./tofu/run.sh apply     # apply
+```
 
-- `src/index.html`, `src/css/styles.css` — Single static dark-mode page.
-- `src/oidc/` — Public OIDC discovery + JWKS synced from `homelab/oidc/`.
-- `src/_headers` — Cloudflare Pages headers (`application/json` for `/oidc/*` + security headers).
-- `tofu/` — OpenTofu config for GitHub repo settings and branch ruleset (state in `.ic_state/website/`).
+**Managed in `tofu/main.tf`:**
+- **GitHub:** `nheimlich.github.io` settings (squash-only, signed commits, secret scanning) + `main` ruleset.
+- **Cloudflare Pages:** `nhlabs-org` (`build_command = ""`, `destination_dir = "src"`), custom domains `nhlabs.org` & `www.nhlabs.org`.
+- **Cloudflare Email Routing:** `nolan@nhlabs.org` forwarding rule.
+- **Cloudflare DNS:** `dev.nhlabs.org` & `*.dev.nhlabs.org` (`192.168.64.2`, local `apple/container` dev cluster).
